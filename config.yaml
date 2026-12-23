@@ -1,0 +1,111 @@
+# ===== 飞书表格列名（与表格表头保持一致）=====
+columns:
+  base: 发货基地
+  date: 发货日期
+  weekday: 发货时间
+  type: 份额类型
+  package: 套餐信息
+  dish: 菜品
+  weight: 重量
+
+# ===== 套餐编码 -> 海报显示 =====
+# 表格「套餐信息」中的编码 -> 海报上的标题和标题下的小字
+packages:
+  2.5AS: { title: 2.5斤单人份额套餐, subtitle: 每周配送1次 }
+  4A: { title: 4斤A小家庭份额套餐, subtitle: 每周配送1次 }
+  4B: { title: 4斤B小家庭份额套餐, subtitle: 每周配送2次 }
+  6A: { title: 6斤A家庭份额套餐, subtitle: 每周配送1次 }
+  6B: { title: 6斤B家庭份额套餐, subtitle: 每周配送2次 }
+  9A: { title: 9斤A大家庭份额套餐, subtitle: 每周配送1次 }
+  9B: { title: 9斤B大家庭份额套餐, subtitle: 每周配送2次 }
+  夏季呱呱份额: { title: 3斤套餐, subtitle: 每周配送1次 }
+
+# 重量不超过该值（斤）的菜品视为赠送，名称后加「（赠送）」
+gift_max_weight: 0.1
+
+# ===== 发货基地 -> 海报显示名称 =====
+base_names:
+  衢州基地: 衢州仓
+  珠海基地: 珠海仓
+
+# 每个段落末尾的说明文字，留空则不显示
+note: "说明：菜单可能会因为当下产出和采收情况略微变动，或者有忌口菜会用菜单以外的菜品进行替换，仅供参考。"
+
+# ===== 输出 =====
+output:
+  dir: output
+  width: 750
+  scale: 2
+
+# ===== 海报 =====
+# 每个 posters 元素生成一张图片；sections 是图片里纵向排列的段落。
+# layout 中每个小列表是一行，行内写 1 个套餐编码即单列，写 2 个即双列；当天没有数据的套餐会自动跳过。
+# day_offsets: [开始, 结束] 是相对发货日期的天数，用于生成「周二 12-22 预计送达」文案。
+# hero_bg: 可选，该海报头部的背景色；不写则用默认深绿。
+# date_mode: same 表示与主日期同一天（默认）；next 表示取主日期当天或之后最近一个有该套餐数据的日期。
+posters:
+  # 对应工作表「新菜单衢州仓」
+  - name: 新菜单衢州仓
+    filename: "{date}_新菜单衢州仓.png"
+    sections:
+      - base: 衢州基地
+        type: 蔬菜份额
+        title: 蔬菜份额配送
+        title_en: Vegetable delivery
+        arrive:
+          - { label: 浙江省内, day_offsets: [1, 1] }
+          - { label: 浙江省外, day_offsets: [1, 2] }
+        titles:
+          9A: 9斤大家庭份额套餐
+        layout:
+          - [2.5AS]
+          - [4A]
+          - [6A, 6B]
+          - [9A]
+
+      - base: 衢州基地
+        type: 蔬菜份额
+        packages: [夏季呱呱份额]
+        title: 生态瓜豆根茎份额配送清单
+        date_mode: next
+        arrive:
+          - { label: 浙江省内, day_offsets: [1, 1] }
+          - { label: 浙江省外, day_offsets: [1, 3] }
+        layout:
+          - [夏季呱呱份额]
+
+  # 对应工作表「新菜单珠海仓」
+  - name: 新菜单珠海仓
+    filename: "{date}_新菜单珠海仓.png"
+    hero_bg: "#5fa430"  # 头部背景色（亮绿），不写则与衢州仓一样用深绿
+    sections:
+      - base: 珠海基地
+        type: 蔬菜份额
+        packages: [2.5AS, 4A, 4B, 6A, 6B, 9A, 9B]
+        title: 蔬菜份额配送
+        title_en: Vegetable delivery
+        arrive:
+          - { label: 广东省内, day_offsets: [1, 1] }
+          - { label: 广东省外, day_offsets: [1, 2] }
+        layout:
+          - [2.5AS]
+          - [4A, 4B]
+          - [6A, 6B]
+          - [9A, 9B]
+
+      - base: 珠海基地
+        type: 蔬菜份额
+        packages: [夏季呱呱份额]
+        title: 生态瓜豆根茎份额配送清单
+        date_mode: next
+        arrive:
+          - { label: 广东省内, day_offsets: [1, 1] }
+          - { label: 广东省外, day_offsets: [1, 3] }
+        layout:
+          - [夏季呱呱份额]
+
+# 品牌图片（来自飞书表格「新菜单」工作表里嵌入的图片，可用 scripts/fetch_assets.py 重新下载）
+assets:
+  banner_header: assets/banner_header.png  # 原始横幅：山丘 + 品牌字
+  banner_hills: assets/banner_hills.png    # 去掉品牌字的山丘，用于头部（由 fetch_assets.py 生成）
+  logo_footer: assets/logo_footer.png      # 白色 Logo：叠在头部山丘上方，也用于底部

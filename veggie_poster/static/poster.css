@@ -1,0 +1,202 @@
+/* 配送海报样式（版式参考飞书表格「新菜单衢州仓」「新菜单珠海仓」） */
+:root {
+  --c-primary: #1e6b3a;
+  --c-primary-deep: #1b6436;
+  --c-primary-2: #2e8b4f;
+  --c-accent: #5fa430;
+  --c-bg-soft: #f3f8ec;
+  --c-bg-alt: #eef6e4;
+  --c-head-soft: #eef6c6;
+  --c-line: #ddebd0;
+  --c-text: #333333;
+  --c-text-dark: #1b4d2e;
+  --c-white: #ffffff;
+  --font: "PingFang SC", "Microsoft YaHei", "微软雅黑", "Hiragino Sans GB", "Noto Sans CJK SC", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--c-white);
+  font-family: var(--font);
+  color: var(--c-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+.poster { width: 750px; background: var(--c-white); }
+.sheet { display: block; }
+
+/* ---------- 头部：横幅图 + 白字信息 ---------- */
+.hero {
+  background: var(--hero-bg, var(--c-primary-deep));
+  padding: 0 0 14px;
+  text-align: center;
+}
+
+/* 顶部：山丘横幅，白色 Logo 叠在其上方并垂直居中 */
+.hero__brand {
+  position: relative;
+  height: 168px;
+}
+
+.hero__hills,
+.hero__logo {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  height: auto;
+}
+
+.hero__hills { top: 14px; width: 58%; }
+
+.hero__logo { top: 66px; width: 36%; }
+
+.hero__title {
+  position: relative;
+  margin: -46px 0 0;
+  font-size: 54px;
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: var(--c-white);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+}
+
+.hero__en {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--c-white);
+}
+
+/* 发货信息：细线分栏 */
+.hero__table {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.45);
+}
+
+.hero__cell {
+  padding: 12px 8px 10px;
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.45);
+}
+
+.hero__cell:nth-child(odd) { border-right: 1px solid rgba(255, 255, 255, 0.45); }
+
+.hero__cell--stack {
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.hero__label {
+  font-size: 17px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.hero__value {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--c-white);
+}
+
+/* ---------- 套餐块 ---------- */
+.pkg-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  padding: 16px 24px 0;
+}
+
+.pkg-row--multi { grid-template-columns: 1fr 1fr; }
+
+.pkg {
+  border: 1px solid var(--c-line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--c-white);
+  display: flex;
+  flex-direction: column;
+}
+
+.pkg__head {
+  flex: none;
+  background: var(--c-head-soft);
+  padding: 12px 10px 10px;
+  text-align: center;
+  border-bottom: 1px solid var(--c-line);
+}
+
+.pkg__title {
+  font-size: 27px;
+  font-weight: 700;
+  color: var(--c-accent);
+  letter-spacing: 1px;
+}
+
+.pkg__sub {
+  margin-top: 2px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--c-accent);
+}
+
+/* 并排的套餐块等高：菜品少的表格自动撑开，使标题对齐、总量条在同一水平线 */
+.pkg__table {
+  flex: 1 1 auto;
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.pkg__table td {
+  padding: 10px 14px;
+  text-align: center;
+  font-size: 22px;
+  border-bottom: 1px solid var(--c-line);
+  word-break: break-all;
+}
+
+.pkg__table tr:last-child td { border-bottom: none; }
+
+.pkg__table tr.is-alt { background: var(--c-bg-alt); }
+
+.pkg__dish { color: var(--c-accent); }
+.pkg__weight { width: 36%; font-weight: 600; color: var(--c-accent); }
+
+.pkg__total {
+  flex: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 18px;
+  background: var(--c-head-soft);
+  color: var(--c-accent);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+/* ---------- 说明 ---------- */
+.note {
+  margin: 18px 28px 20px;
+  font-size: 17px;
+  line-height: 1.7;
+  color: #777777;
+}
+
+/* ---------- 底部 ---------- */
+.footer {
+  background: linear-gradient(180deg, var(--c-primary) 0%, var(--c-primary-deep) 100%);
+  padding: 26px 24px;
+  text-align: center;
+}
+
+.footer__logo { height: 72px; width: auto; }

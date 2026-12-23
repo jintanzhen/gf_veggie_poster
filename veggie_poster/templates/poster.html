@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>配送海报</title>
+  <link rel="stylesheet" href="{{ css_url }}">
+</head>
+<body>
+<div id="poster" class="poster">
+
+{% for s in sections %}
+  <section class="sheet"{% if s.hero_bg %} style="--hero-bg: {{ s.hero_bg }}"{% endif %}>
+
+    <header class="hero">
+      <div class="hero__brand">
+        {% if hills_url %}
+          <img class="hero__hills" src="{{ hills_url }}" alt="" onerror="this.style.display='none'">
+        {% endif %}
+        {% if logo_url %}
+          <img class="hero__logo" src="{{ logo_url }}" alt="绿手指份额农园" onerror="this.style.display='none'">
+        {% endif %}
+      </div>
+      {% if s.title %}<h1 class="hero__title">{{ s.title }}</h1>{% endif %}
+      {% if s.title_en %}<p class="hero__en">{{ s.title_en }}</p>{% endif %}
+
+      <div class="hero__table">
+        <div class="hero__cell">
+          <span class="hero__label">发货点</span><span class="hero__value">{{ s.shipping_point }}</span>
+        </div>
+        <div class="hero__cell">
+          <span class="hero__label">配送时间</span><span class="hero__value">{{ s.delivery_time }}</span>
+        </div>
+        {% for a in s.arrive_rows %}
+        <div class="hero__cell hero__cell--stack">
+          <div class="hero__label">{{ a.label }}</div>
+          <div class="hero__value">{{ a.weekday }} {{ a.dates }}</div>
+          <div class="hero__label">预计送达</div>
+        </div>
+        {% endfor %}
+      </div>
+    </header>
+
+    {% for row in s.rows %}
+    <div class="pkg-row{% if row.multi %} pkg-row--multi{% endif %}">
+      {% for p in row.packages %}
+      <div class="pkg">
+        <div class="pkg__head">
+          <div class="pkg__title">{{ p.title }}</div>
+          {% if p.subtitle %}<div class="pkg__sub">{{ p.subtitle }}</div>{% endif %}
+        </div>
+        <table class="pkg__table">
+          <tbody>
+          {% for item in p.dishes %}
+            <tr{% if loop.index is odd %} class="is-alt"{% endif %}>
+              <td class="pkg__dish">{{ item.name }}</td>
+              <td class="pkg__weight">{{ item.weight }}</td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+        <div class="pkg__total"><span>总量（斤）</span><b>{{ p.total }}</b></div>
+      </div>
+      {% endfor %}
+    </div>
+    {% endfor %}
+
+    {% if s.note %}<p class="note">{{ s.note }}</p>{% endif %}
+
+  </section>
+{% endfor %}
+
+  <footer class="footer"{% if footer_bg %} style="background: {{ footer_bg }}"{% endif %}>
+    {% if logo_url %}
+      <img class="footer__logo" src="{{ logo_url }}" alt="绿手指份额农园" onerror="this.style.display='none'">
+    {% endif %}
+  </footer>
+
+</div>
+</body>
+</html>

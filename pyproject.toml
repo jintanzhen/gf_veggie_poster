@@ -1,0 +1,13 @@
+[project]
+name = "veggie-poster"
+version = "0.1.0"
+description = "从飞书电子表格生成蔬菜份额配送海报"
+requires-python = ">=3.10"
+dependencies = [
+    "requests>=2.31",
+    "python-dotenv>=1.0",
+    "pyyaml>=6.0",
+    "jinja2>=3.1",
+    "playwright>=1.40",
+    "pillow>=10.0",
+]

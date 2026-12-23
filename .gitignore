@@ -1,0 +1,38 @@
+# ===== 密钥与本地配置（不提交）=====
+.env
+
+# ===== Python 运行环境 =====
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+
+# ===== 运行产物（生成的 PNG / HTML 海报）=====
+output/
+
+# ===== PyInstaller 打包产物 =====
+build/
+dist/
+
+# ===== 测试 / 工具缓存 =====
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ===== 日志 =====
+*.log
+
+# ===== 编辑器 / IDE =====
+.vscode/
+.idea/
+.DS_Store
+
+# ===== Windows =====
+Thumbs.db
+Desktop.ini
+
+# ===== CodeBuddy 说明文件 =====
+CODEBUDDY.md
